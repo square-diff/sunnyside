@@ -127,8 +127,10 @@ for (const [name, lat, lon, tz] of places) for (const month of [6, 12]) {
     await page.clock.setSystemTime(new Date(Date.UTC(2026, month - 1, 21, 10)))
     const errors = await open(page, './' + toLink(preset('studio', { name, lat, lon, tz })))
     await everyTab(page)
+    const band = page.getByRole('slider', { name: 'Date and time' }), seen: number[] = [], before = (await band.getAttribute('aria-valuetext'))!
     await page.getByRole('button', { name: 'Play the day' }).click()
-    const band = page.getByRole('slider', { name: 'Date and time' }), seen: number[] = []
+    // Pressing play goes back to sunrise first, and on a slow machine that frame can come late.
+    await expect(band).not.toHaveAttribute('aria-valuetext', before)
     for (let i = 0; i < 5; i++) {
       await page.waitForTimeout(400)
       const [h, m] = (await band.getAttribute('aria-valuetext'))!.split(', ')[1].split(':').map(Number)
