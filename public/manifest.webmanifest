@@ -1,0 +1,1 @@
+{ "name": "Sunnyside", "short_name": "Sunnyside", "description": "See where the sun lands in a home, any minute of the year.", "start_url": "./", "display": "standalone", "background_color": "#fbf1e1", "theme_color": "#fbf1e1", "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
